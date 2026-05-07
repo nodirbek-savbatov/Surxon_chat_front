@@ -1,0 +1,67 @@
+  return (
+    <div className={`flex flex-col h-full bg-background border-r border-surface transition-all duration-300 ${activeChatId ? 'hidden md:flex w-80' : 'w-full md:w-80'}`}>
+      {/* App Header */}
+      <div className="p-4 border-b border-surface flex items-center justify-between bg-surface/30 backdrop-blur">
+        <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-transparent">
+          Secret Chat
+        </h1>
+        <div className="flex items-center gap-1">
+          <button 
+            onClick={() => setShowSettings(true)}
+            className="p-2 hover:bg-surface rounded-full transition-colors text-muted hover:text-primary"
+          >
+            <Settings className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* User Info Bar */}
+      <div className="p-3 border-b border-surface flex items-center gap-3">
+        <div 
+          className="w-10 h-10 bg-surface rounded-full flex items-center justify-center cursor-pointer hover:opacity-80 transition-opacity relative group overflow-hidden"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {user?.avatar ? (
+            <img src={user.avatar} alt="Avatar" className="w-full h-full rounded-full object-cover" />
+          ) : (
+            <User className="w-5 h-5 text-muted" />
+          )}
+          <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[10px] text-white font-bold">{t('edit')}</span>
+          </div>
+        </div>
+        <input 
+          type="file" 
+          ref={fileInputRef} 
+          onChange={handleAvatarUpload} 
+          accept="image/*" 
+          className="hidden" 
+        />
+        <div className="flex-1 min-w-0">
+          <h2 className="font-semibold truncate">{user?.username}</h2>
+          <p className="text-[10px] text-primary font-medium">Online</p>
+        </div>
+      </div>
+
+      {/* Search Bar */}
+      <div className="p-3">
+        <div className="relative group">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted group-focus-within:text-primary transition-colors" />
+          <input
+            type="text"
+            placeholder={t('search')}
+            value={searchQuery}
+            onChange={handleSearch}
+            className="w-full bg-surface border-none rounded-xl py-2.5 pl-10 pr-4 focus:ring-1 focus:ring-primary/50 transition-all text-sm"
+          />
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto custom-scrollbar">
+        {renderChatList()}
+      </div>
+
+      {showSettings && <SettingsModal isOpen={showSettings} onClose={() => setShowSettings(false)} />}
+    </div>
+  );
+}
